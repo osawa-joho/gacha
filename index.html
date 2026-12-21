@@ -1,0 +1,38 @@
+<html>
+<head>
+<title>ガチャシミュ</title>
+</head>
+<body>
+<h1>当たり1%ガチャシミュレーション</h1>
+<form name="form1">
+<input type="button" value="ガチャを引く" onClick="gacha()">
+</form>
+当たり回数：<div id="hit">-</div>
+試行回数：<div id="try">-</div>
+課金額(1回300円)：<div id="kakin">-</div>
+結果：<div id="result">-</div>
+
+<script type="text/javascript">//javascriptを使用
+atari=0; //当たりの回数
+count=0; 　//引いた回数
+kiroku=""; //確率の表示
+
+function gacha() {		//関数の作成
+	r = Math.random();	//0～1の乱数を生成
+	if(r<0.01){			//乱数が0.01以下の場合
+　		window.alert("当たり!");
+		atari = atari +1;	//当たりのカウントを加える
+		document.getElementById("hit").innerHTML = atari;
+	}
+	count = count + 1;
+	document.getElementById("try").innerHTML = count;
+
+	kiroku = kiroku +"　"+count+ "　" + Math.round(r * 10000) / 10000+"　";//rを小数点第4位で表示
+	document.getElementById("result").innerHTML = kiroku;
+	
+	kane = count * 300 +　"円"
+	document.getElementById("kakin").innerHTML = kane;
+}
+</script>
+</body>
+</html>
